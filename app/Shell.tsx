@@ -66,7 +66,7 @@ export function Shell<T extends { user?: User }>({
           </strong>
           <div className="row">
             {user?.demo && (
-              <button onClick={() => act({ action: "reset" })}>
+              <button disabled={busy} onClick={() => act({ action: "reset" })}>
                 Reset demo
               </button>
             )}
@@ -75,13 +75,15 @@ export function Shell<T extends { user?: User }>({
                 Log out
               </button>
             ) : (
-              open && (
+              open &&
+              data && (
                 <>
-                  <button onClick={() => show(!login)}>
+                  <button disabled={busy} onClick={() => show(!login)}>
                     {login ? "Back" : "Sign in"}
                   </button>
                   <button
                     className="solid"
+                    disabled={busy}
                     onClick={() => act({}, "/api/demo")}
                   >
                     Try demo
@@ -120,6 +122,7 @@ export function Shell<T extends { user?: User }>({
                   <p>{info}</p>
                   <button
                     className="solid"
+                    disabled={busy}
                     onClick={() => act({}, "/api/demo")}
                   >
                     Try demo →
